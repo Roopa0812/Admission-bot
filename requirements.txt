@@ -1,5 +1,5 @@
 # Runtime dependencies (this file grows with each phase)
-fastapi==0.165.0
+fastapi==0.166.0
 uvicorn[standard]==0.54.0
 sqlalchemy==2.1.9
 alembic==1.20.1
