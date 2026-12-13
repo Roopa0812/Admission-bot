@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admission Assistant (demo)</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --ink:#1d2433; --muted:#6b7385; --accent:#2f5bea; --bot:#eef1fb; --line:#e3e6ee; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12151c; --card:#1b1f2a; --ink:#e8ebf3; --muted:#9aa3b8; --accent:#6c8cff; --bot:#252b3b; --line:#2c3345; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:720px; margin:0 auto; height:100vh; display:flex; flex-direction:column; padding:12px; }
+  header { padding:10px 4px; }
+  header h1 { margin:0; font-size:18px; }
+  header small { color:var(--muted); }
+  #log { flex:1; overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .msg { max-width:85%; margin:0 0 12px; padding:10px 12px; border-radius:12px; white-space:pre-wrap; word-wrap:break-word; }
+  .user { margin-left:auto; background:var(--accent); color:#fff; }
+  .bot { background:var(--bot); }
+  .src { margin-top:8px; font-size:12px; color:var(--muted); }
+  .src a { color:var(--accent); }
+  .status { color:var(--muted); font-style:italic; }
+  .human { margin-top:8px; }
+  .hform { margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+  .hform input { padding:6px 8px; }
+  .hform .row { display:flex; gap:6px; }
+  button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--accent); background:transparent; color:var(--accent); padding:6px 10px; }
+  form { display:flex; gap:8px; margin-top:10px; }
+  input { flex:1; font:inherit; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  form button { background:var(--accent); color:#fff; }
+  #err { color:#d33; font-size:13px; min-height:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1 id="title">Admission Assistant</h1><small id="sub">Ask about courses, fees, documents and dates.</small></header>
+  <div id="log"></div>
+  <div id="err"></div>
+  <form id="f"><input id="q" maxlength="500" placeholder="Type your question..." autocomplete="off"><button id="send">Send</button></form>
+</div>
+<script>
+const key = new URLSearchParams(location.search).get("key");
+const api = `/api/v1/public/${key}`;
+const log = document.getElementById("log"), err = document.getElementById("err");
+const store = { get: () => { try { return sessionStorage.getItem("tok:" + key); } catch { return null; } },
+                set: t => { try { sessionStorage.setItem("tok:" + key, t); } catch {} } };
+let token = store.get();
+
+function add(role, text) {
+  const d = document.createElement("div");
+  d.className = "msg " + role; d.textContent = text; log.appendChild(d);
+  log.scrollTop = log.scrollHeight; return d;
+}
+function safeUrl(u) {
+  try { const x = new URL(u); return (x.protocol === "http:" || x.protocol === "https:") ? x.href : null; }
+  catch { return null; }
+}
+function addSources(el, cites) {
+  if (!cites || !cites.length) return;
+  const s = document.createElement("div"); s.className = "src";
+  s.append("Sources: ");
+  cites.forEach((c, i) => {
+    if (i) s.append("  |  ");
+    const label = `[${c.n}] ${c.source}${c.section ? " > " + c.section : ""}`;
+    const href = c.url ? safeUrl(c.url) : null;
+    if (href) {
+      const a = document.createElement("a");
+      a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = label;
+      s.append(a);
+    } else { s.append(label); }
+  });
+  el.appendChild(s);
+}
+function addHumanButton(el) {
+  const b = document.createElement("button"); b.className = "human"; b.textContent = "Talk to a person";
+  b.onclick = () => {
+    b.remove();
+    const f = document.createElement("div"); f.className = "hform";
+    const contact = document.createElement("input"); contact.placeholder = "Your email or phone number";
+    const note = document.createElement("input"); note.placeholder = "Anything to add? (optional)"; note.maxLength = 500;
+    const row = document.createElement("div"); row.className = "row";
+    const go = document.createElement("button"); go.type = "button"; go.textContent = "Send";
+    const msg = document.createElement("div"); msg.className = "src";
+    go.onclick = async () => {
+      if (!contact.value.trim()) { msg.textContent = "Please enter an email or phone number."; return; }
+      go.disabled = true; msg.textContent = "Sending...";
+      try {
+        const r = await fetch(api + "/escalate", { method: "POST",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token || "" },
+          body: JSON.stringify({ contact: contact.value.trim(), note: note.value.trim() || null }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) { f.remove(); add("bot", j.message); }
+        else { msg.textContent = typeof j.detail === "string" ? j.detail : "Please check the details and try again."; go.disabled = false; }
+      } catch { msg.textContent = "Connection problem. Please try again."; go.disabled = false; }
+    };
+    row.append(go); f.append(contact, note, row, msg); el.appendChild(f); contact.focus();
+  };
+  el.appendChild(b);
+}
+
+async function init() {
+  if (!key) { err.textContent = "Add ?key=YOUR_SITE_KEY to the page address."; return; }
+  let r;
+  try { r = await fetch(api + "/config"); }
+  catch { err.textContent = "Cannot reach the server. Is it running (uvicorn)?"; return; }
+  if (r.status === 503) { err.textContent = "The service is temporarily unavailable. Is Docker Desktop (the database) running?"; return; }
+  if (r.status === 404) { err.textContent = "Unknown site key. Check the ?key=... in the address."; return; }
+  if (!r.ok) { err.textContent = "Could not load the chat (error " + r.status + ")."; return; }
+  const cfg = await r.json();
+  document.getElementById("title").textContent = cfg.bot_name + " · " + cfg.institution_name;
+  if (token) {
+    const h = await fetch(api + "/history", { headers: { "X-Session-Token": token } });
+    if (h.ok) { for (const m of await h.json()) { const el = add(m.role === "user" ? "user" : "bot", m.content); if (m.sources && m.sources.length) addSources(el, m.sources); } }
+    else token = null;
+  }
+  if (!log.children.length) add("bot", cfg.welcome_message);
+}
+
+async function send(text) {
+  err.textContent = "";
+  add("user", text);
+  const bubble = add("bot", "…");
+  let full = "";
+  const resp = await fetch(api + "/chat/stream", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: text, session_token: token }) });
+  if (!resp.ok) {
+    const j = await resp.json().catch(() => ({}));
+    bubble.textContent = (typeof j.detail === "string" && j.detail) || "Something went wrong.";
+    if (resp.status === 401) { token = null; }
+    return;
+  }
+  const reader = resp.body.getReader(), dec = new TextDecoder(); let buf = "";
+  while (true) {
+    const { value, done } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const raw = buf.slice(0, i); buf = buf.slice(i + 2);
+      const ev = (raw.match(/^event: (.*)$/m) || [])[1], data = JSON.parse((raw.match(/^data: (.*)$/m) || [, "{}"])[1]);
+      if (ev === "meta") { token = data.session_token; store.set(token); }
+      else if (ev === "status") { if (!full) { bubble.textContent = data.text; bubble.classList.add("status"); } }
+      else if (ev === "token") { bubble.classList.remove("status"); full += data.text; bubble.textContent = full; log.scrollTop = log.scrollHeight; }
+      else if (ev === "done") { bubble.classList.remove("status"); bubble.textContent = data.answer; addSources(bubble, data.citations); if (data.escalate) addHumanButton(bubble); }
+      else if (ev === "error") { bubble.classList.remove("status"); bubble.textContent = data.message; }
+    }
+  }
+}
+
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = document.getElementById("q"), text = q.value.trim(); if (!text) return;
+  q.value = ""; document.getElementById("send").disabled = true;
+  try { await send(text); } catch (x) { err.textContent = "Connection problem. Please try again."; }
+  document.getElementById("send").disabled = false; q.focus();
+});
+init();
+</script>
+</body>
+</html>

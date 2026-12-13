@@ -1,0 +1,25 @@
+# Keep secrets, local state and bulky folders out of the image.
+.git
+.github
+.env
+.env.*
+!.env.example
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.idea
+.vscode
+
+# the dashboard is built inside Docker (stage 1), so host copies are not needed
+**/node_modules
+frontend/dashboard/dist
+
+# not needed at run time
+tests
+docs
+*.zip
+*.md
+data/uploads
+data/vectors

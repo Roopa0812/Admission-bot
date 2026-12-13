@@ -1,0 +1,23 @@
+{"id": "my01", "category": "fees", "question": "CSE ku fees evlo?", "tool": "get_tuition_fee", "args": {"programme": "CSE"}}
+{"id": "my02", "category": "dates", "question": "counselling eppo start aagum", "tool": "get_important_date", "args": {"event": "merit_counselling"}}
+{"id": "my03", "category": "seats", "question": "how many seats for ece branch", "tool": "get_seat_count", "args": {"programme": "ECE"}}
+{"id": "my04", "category": "no_tool", "question": "which companies come for placements?", "tool": null, "args": {}}
+{"id": "my05", "category": "fees", "question": "eee management quota fees enna", "tool": "get_tuition_fee", "args": {"programme": "EEE", "quota": "management"}}
+{"id": "my06", "category": "hostel", "question": "single ac room rent per year?", "tool": "get_hostel_fee", "args": {"room_type": "single_ac"}}
+{"id": "my07", "category": "dates", "question": "last date eppo? apply panna", "tool": "get_important_date", "args": {"event": "last_date_to_apply"}}
+{"id": "my08", "category": "ambiguous", "question": "fees evlo", "tool": "get_tuition_fee", "args": {}}
+{"id": "my09", "category": "no_tool", "question": "is ragging allowed in your college", "tool": null, "args": {}}
+{"id": "my10", "category": "fees", "question": "what are the charges for mba", "tool": "get_tuition_fee", "args": {"programme": "MBA"}}
+{"id": "my11", "category": "fees", "question": "civil engineering fee payable under nri", "tool": "get_tuition_fee", "args": {"programme": "Civil", "quota": "nri"}}
+{"id": "my12", "category": "dates", "question": "last day to register for the entrance exam", "tool": "get_important_date", "args": {"event": "last_date_to_apply"}}
+{"id": "my13", "category": "hostel", "question": "triple sharing room charges", "tool": "get_hostel_fee", "args": {"room_type": "triple_sharing"}}
+{"id": "my14", "category": "seats", "question": "how many seats are there in mechanical", "tool": "get_seat_count", "args": {"programme": "Mechanical"}}
+{"id": "my15", "category": "hostel", "question": "hostle fee for dubble sharing", "tool": "get_hostel_fee", "args": {"room_type": "double_sharing"}}
+{"id": "my16", "category": "fees", "question": "CSE FEES MERIT", "tool": "get_tuition_fee", "args": {"programme": "CSE", "quota": "merit"}}
+{"id": "my17", "category": "dates", "question": "when r results out??", "tool": "get_important_date", "args": {"event": "results"}}
+{"id": "my18", "category": "no_tool", "question": "CSE fees and seats", "tool": null, "args": {}}
+{"id": "my19", "category": "no_tool", "question": "tell me the hostel fee and the last date to apply", "tool": null, "args": {}}
+{"id": "my20", "category": "no_tool", "question": "is the tuition fee refundable?", "tool": null, "args": {}}
+{"id": "my21", "category": "no_tool", "question": "can I pay the fee in instalments?", "tool": null, "args": {}}
+{"id": "my22", "category": "no_tool", "question": "is there any fee waiver for toppers?", "tool": null, "args": {}}
+{"id": "my23", "category": "no_tool", "question": "how many seats are left now in CSE?", "tool": null, "args": {}}

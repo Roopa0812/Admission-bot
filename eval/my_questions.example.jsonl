@@ -1,0 +1,4 @@
+{"id": "my01", "category": "fees", "question": "CSE ku fees evlo?", "tool": "get_tuition_fee", "args": {"programme": "CSE"}}
+{"id": "my02", "category": "dates", "question": "counselling eppo start aagum", "tool": "get_important_date", "args": {"event": "merit_counselling"}}
+{"id": "my03", "category": "seats", "question": "how many seats for ece branch", "tool": "get_seat_count", "args": {"programme": "ECE"}}
+{"id": "my04", "category": "no_tool", "question": "which companies come for placements?", "tool": null, "args": {}}

@@ -1,0 +1,97 @@
+# Admission Bot - everything except Ollama runs in Docker.
+#
+#   docker compose up -d --build            database + app            http://localhost:8000
+#   docker compose --profile worker up -d   ... plus the website re-crawl worker
+#   .\scripts\tunnel.ps1                    ... plus a public https address (Cloudflare quick tunnel)
+#
+# Ollama stays on Windows (CPU speed is the same, and it keeps its downloaded models). The app
+# container reaches it through the special name host.docker.internal.
+name: admission-bot # keep the project name fixed: your existing database volume is admission-bot_pgdata
+
+x-app: &app
+  build: .
+  image: admission-bot:latest
+  restart: unless-stopped
+  env_file:
+    - path: .env # your normal settings (SECRET_KEY, APP_ENV, ...); the file is optional
+      required: false
+  environment:
+    # These must differ inside Docker, so they override whatever .env says.
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-admission}:${POSTGRES_PASSWORD:-admission}@db:5432/${POSTGRES_DB:-admission}
+    OLLAMA_BASE_URL: ${DOCKER_OLLAMA_URL:-http://host.docker.internal:11434}
+    UPLOAD_DIR: /app/data/uploads
+    # The app is only reachable through localhost or the tunnel, so visitor addresses can be read
+    # from the proxy headers (otherwise every visitor shares the tunnel's rate limit).
+    TRUST_FORWARDED_FOR: ${TRUST_FORWARDED_FOR:-true}
+    # Set automatically by scripts/tunnel.ps1; empty means "no public address".
+    PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - uploads:/app/data/uploads
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: admission-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-admission}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admission}
+      POSTGRES_DB: ${POSTGRES_DB:-admission}
+    ports:
+      # 127.0.0.1 only: the database must not be reachable from other computers on your network.
+      # (Host port 5433 is still what uvicorn/pytest on Windows use.)
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admission} -d ${POSTGRES_DB:-admission}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    <<: *app
+    container_name: admission-app
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+
+  # Re-crawls websites that are due (profile "worker": only started when you ask for it).
+  worker:
+    <<: *app
+    container_name: admission-worker
+    profiles: ["worker"]
+    command: ["python", "-m", "scripts.worker"]
+    healthcheck:
+      disable: true
+
+  # Free "quick tunnel": a random https://xxxx.trycloudflare.com address, no account needed.
+  # Quick tunnels have no uptime guarantee and the address changes every time they are created.
+  tunnel-quick:
+    image: cloudflare/cloudflared:latest
+    container_name: admission-tunnel
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://app:8000
+
+  # Optional: a permanent address with your own Cloudflare account and domain (see docs/DEPLOY.md).
+  tunnel-named:
+    image: cloudflare/cloudflared:latest
+    container_name: admission-tunnel-named
+    profiles: ["tunnel-named"]
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    command: tunnel --no-autoupdate run
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  uploads:

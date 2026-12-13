@@ -1,0 +1,33 @@
+{"id": "fee_cse_merit", "question": "What is the tuition fee for CSE under merit quota?", "answerable": true, "expect_text": ["1,10,000"], "expect_answer_all": ["1,10,000"], "expect_answer_any": []}
+{"id": "fee_ece_mgmt", "question": "How much is the management quota fee for ECE?", "answerable": true, "expect_text": ["1,85,000"], "expect_answer_all": ["1,85,000"], "expect_answer_any": []}
+{"id": "fee_nri", "question": "What is the tuition fee for NRI students?", "answerable": true, "expect_text": ["USD 6,000"], "expect_answer_all": ["6,000"], "expect_answer_any": []}
+{"id": "fee_mba", "question": "What is the fee for the MBA programme?", "answerable": true, "expect_text": ["1,20,000"], "expect_answer_all": ["1,20,000"], "expect_answer_any": []}
+{"id": "fee_application", "question": "What is the application fee for B.Tech?", "answerable": true, "expect_text": ["Application fee (B.Tech)"], "expect_answer_all": ["1,000"], "expect_answer_any": []}
+{"id": "app_fee_refund", "question": "Is the application fee refundable?", "answerable": true, "expect_text": ["never refunded", "non-refundable"], "expect_answer_all": [], "expect_answer_any": []}
+{"id": "refund_july", "question": "How much refund do I get if I withdraw on 20 July 2027?", "answerable": true, "expect_text": ["50% of the tuition fee"], "expect_answer_all": ["50%"], "expect_answer_any": []}
+{"id": "elig_pcm", "question": "What is the minimum percentage in PCM needed for B.Tech?", "answerable": true, "expect_text": ["50% aggregate"], "expect_answer_all": ["50%"], "expect_answer_any": []}
+{"id": "elig_reserved", "question": "What is the minimum PCM percentage for reserved category candidates?", "answerable": true, "expect_text": ["45%"], "expect_answer_all": ["45%"], "expect_answer_any": []}
+{"id": "cutoff_cse", "question": "What was the CSE cut-off for OC candidates in 2026?", "answerable": true, "expect_text": ["193.5"], "expect_answer_all": ["193.5"], "expect_answer_any": []}
+{"id": "date_dcet", "question": "When is the DCET entrance test?", "answerable": true, "expect_text": ["16 May 2027"], "expect_answer_all": ["16 May"], "expect_answer_any": []}
+{"id": "date_apply", "question": "What is the last date to apply?", "answerable": true, "expect_text": ["30 April 2027"], "expect_answer_all": ["30 April"], "expect_answer_any": []}
+{"id": "date_classes", "question": "When do classes begin?", "answerable": true, "expect_text": ["2 August 2027"], "expect_answer_all": ["2 August"], "expect_answer_any": []}
+{"id": "fee_deadline", "question": "How long do I have to pay the fees after seat allotment?", "answerable": true, "expect_text": ["within 7 days", "within **7 days**", "7 days"], "expect_answer_all": ["7 days"], "expect_answer_any": []}
+{"id": "schol_top10", "question": "What scholarship do the top 10 DCET rankers get?", "answerable": true, "expect_text": ["100% tuition"], "expect_answer_all": ["100%"], "expect_answer_any": []}
+{"id": "schol_cgpa", "question": "What CGPA do I need to keep the merit scholarship?", "answerable": true, "expect_text": ["CGPA of at least 8.0"], "expect_answer_all": ["8.0"], "expect_answer_any": []}
+{"id": "schol_deadline", "question": "What is the last date for the scholarship application?", "answerable": true, "expect_text": ["30 June 2027"], "expect_answer_all": ["30 June"], "expect_answer_any": []}
+{"id": "hostel_double", "question": "What is the hostel fee for a double sharing room?", "answerable": true, "expect_text": ["1,05,000"], "expect_answer_all": ["1,05,000"], "expect_answer_any": []}
+{"id": "hostel_girls_beds", "question": "How many beds are there in the girls hostel?", "answerable": true, "expect_text": ["240 beds"], "expect_answer_all": ["240"], "expect_answer_any": []}
+{"id": "hostel_girls_time", "question": "What time must girls return to the hostel on weekdays?", "answerable": true, "expect_text": ["8:30 PM"], "expect_answer_all": ["8:30"], "expect_answer_any": []}
+{"id": "doc_migration", "question": "Do I need a migration certificate?", "answerable": true, "expect_text": ["Migration certificate"], "expect_answer_all": [], "expect_answer_any": ["CBSE", "non-state", "other boards", "board"]}
+{"id": "doc_nri", "question": "What documents do NRI students need?", "answerable": true, "expect_text": ["FRRO"], "expect_answer_all": [], "expect_answer_any": ["passport", "visa"]}
+{"id": "branch_change", "question": "Can I change my branch after the first year?", "answerable": true, "expect_text": ["8.5"], "expect_answer_all": ["8.5"], "expect_answer_any": []}
+{"id": "seats_cse", "question": "How many seats are there in CSE?", "answerable": true, "expect_text": ["180"], "expect_answer_all": ["180"], "expect_answer_any": []}
+{"id": "attendance", "question": "What is the minimum attendance required?", "answerable": true, "expect_text": ["75%"], "expect_answer_all": ["75%"], "expect_answer_any": []}
+{"id": "lateral", "question": "What percentage is needed for lateral entry?", "answerable": true, "expect_text": ["60%"], "expect_answer_all": ["60%"], "expect_answer_any": []}
+{"id": "pool", "question": "Is there a swimming pool on campus?", "answerable": true, "expect_text": ["swimming pool"], "expect_answer_all": [], "expect_answer_any": ["yes", "swimming pool"]}
+{"id": "x_placement", "question": "What is the average placement package?", "answerable": false, "expect_text": [], "expect_answer_all": [], "expect_answer_any": []}
+{"id": "x_companies", "question": "Which companies visit the campus for recruitment?", "answerable": false, "expect_text": [], "expect_answer_all": [], "expect_answer_any": []}
+{"id": "x_bba", "question": "What is the fee for the BBA programme?", "answerable": false, "expect_text": [], "expect_answer_all": [], "expect_answer_any": []}
+{"id": "x_weather", "question": "What is the weather like in Chennai in June?", "answerable": false, "expect_text": [], "expect_answer_all": [], "expect_answer_any": []}
+{"id": "x_principal", "question": "Who is the principal of the college?", "answerable": false, "expect_text": [], "expect_answer_all": [], "expect_answer_any": []}
+{"id": "x_ranking", "question": "What is the NIRF ranking of the college?", "answerable": false, "expect_text": [], "expect_answer_all": [], "expect_answer_any": []}

@@ -1,0 +1,15 @@
+# Runtime dependencies (this file grows with each phase)
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+sqlalchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+pydantic-settings==2.16.3
+ollama==0.6.3
+bcrypt==5.0.0
+# Phase 2: knowledge base
+pgvector==0.5.1
+pypdf==7.1.1
+python-multipart==0.0.34
+httpx==0.28.1
+pyjwt==2.15.0

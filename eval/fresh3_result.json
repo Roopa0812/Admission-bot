@@ -1,0 +1,77 @@
+{
+  "questions": 10,
+  "rules": {
+    "questions": 10,
+    "valid_pct": 100.0,
+    "tool_pct": 100.0,
+    "exact_pct": 100.0,
+    "false_tool_count": 0,
+    "confidently_wrong_count": 0,
+    "by_category": {
+      "fees": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      },
+      "seats": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      },
+      "dates": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      },
+      "hostel": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      },
+      "no_tool": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      }
+    }
+  },
+  "router": {
+    "questions": 10,
+    "valid_pct": 100.0,
+    "tool_pct": 100.0,
+    "exact_pct": 100.0,
+    "false_tool_count": 0,
+    "confidently_wrong_count": 0,
+    "by_category": {
+      "fees": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      },
+      "seats": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      },
+      "dates": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      },
+      "hostel": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      },
+      "no_tool": {
+        "n": 2,
+        "tool_pct": 100.0,
+        "exact_pct": 100.0
+      }
+    },
+    "model_asked": 1,
+    "arguments_dropped": 0,
+    "seconds": 15.795971632003784
+  },
+  "router_misses": []
+}

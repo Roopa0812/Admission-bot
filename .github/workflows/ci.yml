@@ -1,0 +1,94 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} (ruff + pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: admission
+          POSTGRES_PASSWORD: admission
+          POSTGRES_DB: admission_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U admission" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PG_TEST_URL: postgresql+psycopg://admission:admission@localhost:5432/admission_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest
+
+  dashboard:
+    name: Dashboard (vitest + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend/dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/dashboard/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    name: Docker image + smoke test
+    needs: [test, dashboard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the compose file
+        run: docker compose --profile worker --profile tunnel --profile tunnel-named config -q
+      - name: Build the image
+        run: docker compose build app
+      - name: Start database + app (runs the real Alembic migrations on Postgres + pgvector)
+        run: docker compose up -d --wait --wait-timeout 180 app
+      - name: Smoke test (no Ollama in CI, so the LLM is expected to be unreachable)
+        run: |
+          set -e
+          base=http://127.0.0.1:8000
+          curl -fsS $base/health
+          curl -fsS $base/health/ready | tee ready.json
+          grep -q '"database":true' ready.json
+          curl -fsS -o /dev/null $base/dashboard/
+          curl -fsS -o /dev/null $base/widget.js
+          curl -fsS -o /dev/null "$base/chat?key=pk_smoketest00000000"
+      - name: Show logs if something failed
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop
+        if: always()
+        run: docker compose down -v

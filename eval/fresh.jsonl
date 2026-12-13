@@ -1,0 +1,10 @@
+{"id": "f01", "category": "fees", "question": "annual cost of B.Tech ECE for NRI students", "tool": "get_tuition_fee", "args": {"programme": "ECE", "quota": "nri"}}
+{"id": "f02", "category": "dates", "question": "what is the commencement date of the semester", "tool": "get_important_date", "args": {"event": "classes_begin"}}
+{"id": "f03", "category": "seats", "question": "intake of AI and data science", "tool": "get_seat_count", "args": {"programme": "AI&DS"}}
+{"id": "f04", "category": "hostel", "question": "yearly charge for a double sharing hostel room with mess", "tool": "get_hostel_fee", "args": {"room_type": "double_sharing"}}
+{"id": "f05", "category": "dates", "question": "when will the orientation happen for new students", "tool": "get_important_date", "args": {"event": "orientation"}}
+{"id": "f06", "category": "no_tool", "question": "what is the late fee penalty if I miss the payment date", "tool": null, "args": {}}
+{"id": "f07", "category": "no_tool", "question": "which bank should I transfer the tuition fee to", "tool": null, "args": {}}
+{"id": "f08", "category": "no_tool", "question": "do you have a lab fee for mechanical students", "tool": null, "args": {}}
+{"id": "f09", "category": "ambiguous", "question": "tell me about hostel", "tool": null, "args": {}}
+{"id": "f10", "category": "no_tool", "question": "difference between CSE and AI&DS fees", "tool": null, "args": {}}

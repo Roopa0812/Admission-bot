@@ -1,0 +1,27 @@
+[project]
+name = "admission-bot"
+version = "0.1.0"
+description = "Multi-tenant, local-LLM admission chatbot platform (Ollama + RAG)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.File",
+    "fastapi.Security",
+    "app.api.auth.require_role",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

@@ -1,0 +1,10 @@
+{"id": "g01", "category": "fees", "question": "how much do I need to pay per year for civil under merit seat", "tool": "get_tuition_fee", "args": {"programme": "Civil", "quota": "merit"}}
+{"id": "g02", "category": "fees", "question": "EEE course fees please", "tool": "get_tuition_fee", "args": {"programme": "EEE"}}
+{"id": "g03", "category": "seats", "question": "total sanctioned strength of the mechanical department", "tool": "get_seat_count", "args": {"programme": "Mechanical"}}
+{"id": "g04", "category": "seats", "question": "what is the capacity of MBA", "tool": "get_seat_count", "args": {"programme": "MBA"}}
+{"id": "g05", "category": "dates", "question": "by what date should I submit my application", "tool": "get_important_date", "args": {"event": "last_date_to_apply"}}
+{"id": "g06", "category": "dates", "question": "when does registration for applications begin", "tool": "get_important_date", "args": {"event": "applications_open"}}
+{"id": "g07", "category": "hostel", "question": "what will I pay for a single ac room in the hostel", "tool": "get_hostel_fee", "args": {"room_type": "single_ac"}}
+{"id": "g08", "category": "no_tool", "question": "is the library fee included in the tuition", "tool": null, "args": {}}
+{"id": "g09", "category": "no_tool", "question": "what is the minimum rank needed for CSE", "tool": null, "args": {}}
+{"id": "g10", "category": "no_tool", "question": "can I get a seat in ECE with management quota if my rank is low", "tool": null, "args": {}}

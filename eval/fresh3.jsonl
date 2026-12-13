@@ -1,0 +1,10 @@
+{"id": "h01", "category": "fees", "question": "what's the yearly fee for CSE if i take management seat", "tool": "get_tuition_fee", "args": {"programme": "CSE", "quota": "management"}}
+{"id": "h02", "category": "fees", "question": "ece fees", "tool": "get_tuition_fee", "args": {"programme": "ECE"}}
+{"id": "h03", "category": "seats", "question": "how many seats are there in civil", "tool": "get_seat_count", "args": {"programme": "Civil"}}
+{"id": "h04", "category": "seats", "question": "seats available in each branch?", "tool": "get_seat_count", "args": {}}
+{"id": "h05", "category": "dates", "question": "when is the entrance test", "tool": "get_important_date", "args": {"event": "entrance_test"}}
+{"id": "h06", "category": "dates", "question": "last date for management quota counselling", "tool": "get_important_date", "args": {"event": "management_counselling"}}
+{"id": "h07", "category": "hostel", "question": "how much is a double sharing hostel room", "tool": "get_hostel_fee", "args": {"room_type": "double_sharing"}}
+{"id": "h08", "category": "hostel", "question": "hostel charges?", "tool": "get_hostel_fee", "args": {}}
+{"id": "h09", "category": "no_tool", "question": "will i get CSE with rank 40000", "tool": null, "args": {}}
+{"id": "h10", "category": "no_tool", "question": "is there any scholarship for toppers", "tool": null, "args": {}}
