@@ -13,7 +13,7 @@ COPY frontend/dashboard/ ./
 RUN npm run build
 
 # ---------------------------------------------------------------- stage 2: the app
-FROM python:3.12-slim AS runtime
+FROM python:3.13-slim AS runtime
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
