@@ -37,7 +37,7 @@ jobs:
       PG_TEST_URL: postgresql+psycopg://admission:admission@localhost:5432/admission_test
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
