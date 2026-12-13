@@ -102,15 +102,15 @@ Want to run the Python code directly (development, tests)? See [docs/USAGE.md](d
 
 - [docs/DEPLOY.md](docs/DEPLOY.md): run in Docker and publish a demo from your laptop with a free Cloudflare Tunnel.
 - [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): a 6-minute live demo, with the exact questions to ask.
-- [docs/DEMO_VIDEO.md](docs/DEMO_VIDEO.md): shot list for a 3-minute demo video.
+
 
 ## Tests and quality
 
 ```powershell
 pip install -r requirements.txt -r requirements-dev.txt
 ruff check .
-pytest                                  # 270 tests, no Docker or Ollama needed (SQLite + a fake LLM)
-cd frontend\dashboard; npm ci; npm test # 50 tests (dashboard, chat page, widget)
+pytest                                  # 933 tests (Postgres ones are skipped without Postgres)
+cd frontend\dashboard; npm ci; npm test # 102 tests (dashboard, chat page, widget)
 python -m scripts.eval_retrieval        # retrieval quality on 33 graded questions (needs Ollama)
 ```
 

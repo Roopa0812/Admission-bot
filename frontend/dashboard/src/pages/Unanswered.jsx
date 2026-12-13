@@ -7,6 +7,7 @@ const REASONS = {
   no_relevant_context: "Nothing relevant in the knowledge base",
   model_declined: "Documents did not contain the answer",
   llm_error: "The language model had an error",
+  user_requested_human: "Asked to talk to a person",
 };
 
 export default function Unanswered() {

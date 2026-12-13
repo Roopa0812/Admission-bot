@@ -58,7 +58,7 @@ Switch to `http://localhost:8000/dashboard/` (signed in).
 
 - Local LLM (Ollama, llama3.2:3b) + bge-m3 embeddings: nothing leaves the machine.
 - Hybrid retrieval (pgvector + BM25, reciprocal rank fusion) and a confidence gate before the model is called.
-- FastAPI, Postgres/pgvector, React dashboard, Docker Compose, CI with a real Postgres, 270 + 50 automated tests.
+- FastAPI, Postgres/pgvector, React dashboard, Docker Compose, CI with a real Postgres, 933 Python and 102 dashboard tests.
 - Honest limits: CPU speed; scanned PDFs need OCR; JavaScript-only web pages are not crawled.
 
 ## Questions that are known to work (verified against the demo documents)

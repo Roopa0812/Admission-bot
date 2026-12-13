@@ -13,7 +13,7 @@ conversation to a person when it does not know.
 
 Design rules:
 1. **Never guess.** If the documents do not contain the answer, the bot says so and offers a human.
-2. **Numbers come from the database, not from the model.** Fees, seats, dates and hostel charges are read
+2. **Database numbers are not written by the model.** When a college fills its tables, these are read
    with fixed SQL queries and written with templates, so the LLM cannot alter them.
 3. **Privacy first.** Local LLM and embeddings (Ollama). Visitors are anonymous. Only staff log in.
 4. **Many colleges, one system.** Every row carries a `tenant_id`; one college can never see another's data.
@@ -66,7 +66,7 @@ Answer + sources streamed to the browser; both messages saved; staff can review 
 
 ## 4. Features
 
-- Answers with sources; fees, seats, dates and hostel charges are exact (from the database).
+- Answers with sources; database answers work when the tables are filled (not used in the Sai University demo).
 - Honest fallback and human handoff (contact form, flagged conversations, unanswered-questions list).
 - Short follow-up questions are understood in context (known issue below).
 - Guided online application with document checklist and reference code.
@@ -88,11 +88,6 @@ Answer + sources streamed to the browser; both messages saved; staff can review 
 | 11 Docker, CI, docs | Done (demo video dropped) |
 | SECRET_KEY hardening | Done |
 | 10 Hindi + English, talk-to-someone shortcut, analytics page | Done (Tamil dropped) |
-
-Known issue (found in the browser check, fix planned next): a very short standalone question such as
-"how do i apply" is treated as a follow-up and gets the previous question glued to its search, which can
-pull the wrong passage and a wrong source label. Fix: only treat clear fragments ("and for ECE?") as
-follow-ups, and choose the citation by overlap with the answer.
 
 Limits to state honestly: database answers are English only; answers are English or Hindi (Hindi by script; Tamil and Hindi typed in English letters get
 English); Hindi quality from documents is not yet measured; CPU-only model means document answers take

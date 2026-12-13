@@ -4,7 +4,7 @@ import { useAuth } from "../auth.jsx";
 import { useLoad } from "../hooks.js";
 import { Alert, CopyButton, Loading } from "../ui.jsx";
 
-const LANGS = { en: "English", ta: "Tamil", hi: "Hindi" };
+const LANGS = { en: "English", hi: "Hindi" };
 
 export default function Settings() {
   const { tenant, can } = useAuth();
