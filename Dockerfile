@@ -5,7 +5,7 @@
 # ---------------------------------------------------------------- stage 1: staff dashboard
 # Node.js is used only here, to build the React dashboard. It is not in the final image, and you
 # do not need Node installed on your own machine.
-FROM node:22-alpine AS dashboard
+FROM node:25-alpine AS dashboard
 WORKDIR /build
 COPY frontend/dashboard/package.json frontend/dashboard/package-lock.json ./
 RUN npm ci --no-audit --no-fund
