@@ -11,5 +11,5 @@ bcrypt==5.0.0
 pgvector==0.5.1
 pypdf==7.1.1
 python-multipart==0.0.34
-httpx==0.28.1
+httpx==0.29.0
 pyjwt==2.15.0
